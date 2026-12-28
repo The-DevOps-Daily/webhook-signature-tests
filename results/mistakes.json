@@ -1,0 +1,473 @@
+{
+  "stamp": "402196e5251f5c40",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "mistake": "skip-timestamp",
+      "label": "Signature checked, timestamp age never checked",
+      "scheme": "svix",
+      "predicted": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "flipped": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "skip-timestamp",
+      "label": "Signature checked, timestamp age never checked",
+      "scheme": "stripe",
+      "predicted": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "flipped": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "skip-timestamp",
+      "label": "Signature checked, timestamp age never checked",
+      "scheme": "slack",
+      "predicted": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "flipped": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "skip-timestamp",
+      "label": "Signature checked, timestamp age never checked",
+      "scheme": "paddle",
+      "predicted": [
+        "clock-skew-30s",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "skip-timestamp",
+      "label": "Signature checked, timestamp age never checked",
+      "scheme": "linear",
+      "predicted": [
+        "replay-10m",
+        "replay-24h",
+        "replay-2m"
+      ],
+      "flipped": [
+        "replay-10m",
+        "replay-24h",
+        "replay-2m"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "svix",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "stripe",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "github",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "shopify",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "slack",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "twilio",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "square",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "paddle",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "zoom",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "fail-open",
+      "label": "Missing signature header treated as \"nothing to check\"",
+      "scheme": "linear",
+      "predicted": [
+        "sig-missing"
+      ],
+      "flipped": [
+        "sig-missing"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "svix",
+      "predicted": [
+        "clock-skew-30s",
+        "replay-2m",
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "replay-2m",
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "stripe",
+      "predicted": [
+        "clock-skew-30s",
+        "replay-2m",
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "replay-2m",
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "github",
+      "predicted": [
+        "clock-skew-30s",
+        "id-changed",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "id-changed",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "shopify",
+      "predicted": [
+        "clock-skew-30s",
+        "id-changed",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "id-changed",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "slack",
+      "predicted": [
+        "clock-skew-30s",
+        "replay-2m",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "replay-2m",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "square",
+      "predicted": [
+        "clock-skew-30s",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "replay-10m",
+        "replay-24h",
+        "replay-2m",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "paddle",
+      "predicted": [
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "flipped": [
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "zoom",
+      "predicted": [
+        "reformatted",
+        "trailing-newline"
+      ],
+      "flipped": [
+        "reformatted",
+        "trailing-newline"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "parsed-body",
+      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
+      "scheme": "linear",
+      "predicted": [
+        "clock-skew-30s",
+        "id-changed",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "id-changed",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "first-signature-only",
+      "label": "Only the first signature in the header is checked",
+      "scheme": "svix",
+      "predicted": [
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst"
+      ],
+      "flipped": [
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "first-signature-only",
+      "label": "Only the first signature in the header is checked",
+      "scheme": "stripe",
+      "predicted": [
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst"
+      ],
+      "flipped": [
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "first-signature-only",
+      "label": "Only the first signature in the header is checked",
+      "scheme": "paddle",
+      "predicted": [
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst"
+      ],
+      "flipped": [
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "secret-not-decoded",
+      "label": "whsec_ secret used as text instead of base64-decoding it",
+      "scheme": "svix",
+      "predicted": [
+        "clock-skew-30s",
+        "replay-2m",
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "flipped": [
+        "clock-skew-30s",
+        "replay-2m",
+        "rotation-new-receiver-newfirst",
+        "rotation-new-receiver-oldfirst",
+        "rotation-old-receiver-newfirst",
+        "rotation-old-receiver-oldfirst",
+        "valid"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "unsigned-timestamp-header",
+      "label": "Age checked from the unsigned Linear-Timestamp header, not webhookTimestamp in the body",
+      "scheme": "linear",
+      "predicted": [
+        "header-ts-refreshed"
+      ],
+      "flipped": [
+        "header-ts-refreshed"
+      ],
+      "match": true
+    },
+    {
+      "mistake": "zoom-add-window",
+      "label": "Fix, not a mistake: Zoom receiver adds its own 300 s window on the signed timestamp",
+      "scheme": "zoom",
+      "predicted": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "flipped": [
+        "replay-10m",
+        "replay-24h"
+      ],
+      "match": true
+    }
+  ],
+  "mismatches": 0
+}

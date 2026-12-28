@@ -1,0 +1,107 @@
+{
+  "stamp": "402196e5251f5c40",
+  "node": "v24.24.0",
+  "seed": 20270111,
+  "rows": [
+    {
+      "scheme": "svix",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": true,
+      "signaturesIdentical": 200,
+      "failures": []
+    },
+    {
+      "scheme": "stripe",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": true,
+      "signaturesIdentical": 200,
+      "failures": []
+    },
+    {
+      "scheme": "github",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": true,
+      "signaturesIdentical": 200,
+      "failures": []
+    },
+    {
+      "scheme": "shopify",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": false,
+      "signaturesIdentical": null,
+      "failures": []
+    },
+    {
+      "scheme": "slack",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": false,
+      "signaturesIdentical": null,
+      "failures": []
+    },
+    {
+      "scheme": "twilio",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": true,
+      "signaturesIdentical": 200,
+      "failures": []
+    },
+    {
+      "scheme": "square",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": false,
+      "signaturesIdentical": null,
+      "failures": []
+    },
+    {
+      "scheme": "paddle",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": false,
+      "signaturesIdentical": null,
+      "failures": []
+    },
+    {
+      "scheme": "zoom",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": false,
+      "signaturesIdentical": null,
+      "failures": []
+    },
+    {
+      "scheme": "linear",
+      "n": 200,
+      "sdkAccepted": 200,
+      "tamperRejectedOurs": 200,
+      "tamperRejectedSdk": 200,
+      "librarySigner": false,
+      "signaturesIdentical": null,
+      "failures": []
+    }
+  ]
+}

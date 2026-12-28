@@ -1,0 +1,51 @@
+{
+  "stamp": "402196e5251f5c40",
+  "node": "v24.24.0",
+  "rows": [
+    {
+      "scheme": "github",
+      "source": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+      "ours": true,
+      "sdk": true,
+      "sdkReason": "accepted",
+      "tamperedRejectedByOurs": true,
+      "tamperedRejectedBySdk": true
+    },
+    {
+      "scheme": "slack",
+      "source": "https://docs.slack.dev/authentication/verifying-requests-from-slack",
+      "ours": true,
+      "sdk": true,
+      "sdkReason": "accepted",
+      "tamperedRejectedByOurs": true,
+      "tamperedRejectedBySdk": true
+    },
+    {
+      "scheme": "svix",
+      "source": "https://docs.svix.com/receiving/verifying-payloads/how-manual",
+      "ours": true,
+      "sdk": true,
+      "sdkReason": "accepted",
+      "tamperedRejectedByOurs": true,
+      "tamperedRejectedBySdk": true
+    },
+    {
+      "scheme": "square",
+      "source": "https://developer.squareup.com/docs/webhooks/step3validate",
+      "note": "Values from the Node.js example on that page: key asdf1234, URL https://example.com/webhook, and the curl test request.",
+      "ours": true,
+      "sdk": true,
+      "sdkReason": "accepted",
+      "tamperedRejectedByOurs": true,
+      "tamperedRejectedBySdk": true
+    },
+    {
+      "scheme": "standard-webhooks-v2a",
+      "source": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+      "sha256Matches": true,
+      "ours": true,
+      "sdk": true,
+      "wrongEndpointRejected": true
+    }
+  ]
+}

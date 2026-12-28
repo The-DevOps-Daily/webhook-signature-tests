@@ -1,0 +1,32 @@
+{
+  "name": "webhook-signature-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@linear/sdk": "104.3.0",
+    "@octokit/webhooks-methods": "6.0.0",
+    "@paddle/paddle-node-sdk": "3.13.0",
+    "@shopify/shopify-api": "15.2.0",
+    "@slack/bolt": "5.2.1",
+    "@zoom/rivet": "0.4.0",
+    "square": "47.0.0",
+    "standardwebhooks": "1.4.2",
+    "stripe": "23.4.0",
+    "svix": "2.11.2",
+    "twilio": "6.4.1"
+  },
+  "scripts": {
+    "vectors": "node scripts/01-vectors.mjs",
+    "crosscheck": "node scripts/02-crosscheck.mjs",
+    "attacks": "node scripts/03-attacks.mjs",
+    "mistakes": "node scripts/04-mistakes.mjs",
+    "summary": "node scripts/05-summary.mjs",
+    "all": "npm run -s vectors && npm run -s crosscheck && npm run -s attacks && npm run -s mistakes && npm run -s summary"
+  },
+  "description": "Webhook signature verification for Svix (Standard Webhooks) and 9 popular APIs, tested against attack cases"
+}
