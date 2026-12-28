@@ -99,6 +99,7 @@ for (const m of MISTAKES) {
 
 const file = writeResult('mistakes.json', { passed: mismatches === 0, rows, mismatches });
 for (const r of rows) console.log(`${r.match ? 'ok  ' : 'FAIL'} ${r.mistake.padEnd(26)} ${r.scheme.padEnd(7)} flipped: ${r.flipped.join(', ') || '(none)'}`);
-console.log(`${rows.length} mistake/scheme pairs, ${mismatches} where the prediction was wrong`);
+const fixes = rows.filter((r) => r.mistake === 'zoom-add-window').length;
+console.log(`${rows.length - fixes} mistake/scheme pairs and ${fixes} fix, ${mismatches} where the prediction was wrong`);
 console.log(`wrote ${file}`);
 if (mismatches) process.exit(1);

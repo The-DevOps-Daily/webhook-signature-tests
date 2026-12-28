@@ -86,7 +86,9 @@ for (const scheme of schemes) {
     const flipped = d.req.body[pos] === 'a' ? 'b' : 'a';
     const tampered = { ...d.req, body: d.req.body.slice(0, pos) + flipped + d.req.body.slice(pos + 1) };
     if (!scheme.verify(tampered, { secret: current, now }).ok) tamperRejectedOurs++;
-    if (!(await sdks[scheme.id].verify(tampered, { secret: current, now })).ok) tamperRejectedSdk++;
+    const sdkTampered = await sdks[scheme.id].verify(tampered, { secret: current, now });
+    if (sdkTampered.error) failures.push({ i, tampered: true, reason: sdkTampered.reason });
+    else if (!sdkTampered.ok) tamperRejectedSdk++;
     if (libSign[scheme.id] && (await libSign[scheme.id](d, current))) sigEqual++;
   }
   rows.push({

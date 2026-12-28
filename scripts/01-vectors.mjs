@@ -64,7 +64,9 @@ for (const v of vectors) {
     sdk: sdk.ok,
     sdkReason: sdk.reason,
     tamperedRejectedByOurs: !oursTampered.ok,
-    tamperedRejectedBySdk: !sdkTampered.ok,
+    // A clean rejection only: a library error (r.error) does not count.
+    tamperedRejectedBySdk: !sdkTampered.ok && !sdkTampered.error,
+    sdkTamperedReason: sdkTampered.reason,
   });
 }
 
