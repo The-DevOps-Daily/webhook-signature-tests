@@ -98,16 +98,21 @@ try {
 } catch (e) {
   libOk = `threw ${e.message}`;
 }
-rows.push({
+// Negative check for v2a, done with node:crypto only: the same signature must not verify for
+// another endpoint ID.
+const v2a = {
   scheme: 'standard-webhooks-v2a',
   source: spec.source,
   sha256Matches: digest.toString('base64') === spec.sha256,
   ours: crypto.verify(null, digest, pubKey, sigBytes),
   sdk: libOk,
-  wrongEndpointRejected: !crypto.verify(null, crypto.createHash('sha256').update(`ep_other.${spec.msgId}.${spec.ts}.${spec.body}`).digest(), pubKey, sigBytes),
-});
+  otherEndpointRejectedByNodeCrypto: !crypto.verify(null, crypto.createHash('sha256').update(`ep_other.${spec.msgId}.${spec.ts}.${spec.body}`).digest(), pubKey, sigBytes),
+};
 
-const file = writeResult('vectors.json', { rows });
-for (const r of rows) console.log(JSON.stringify(r));
+const passed =
+  rows.every((r) => r.ours === true && r.sdk === true && r.tamperedRejectedByOurs && r.tamperedRejectedBySdk) &&
+  v2a.sha256Matches && v2a.ours === true && v2a.sdk === true && v2a.otherEndpointRejectedByNodeCrypto;
+const file = writeResult('vectors.json', { passed, rows, v2a });
+for (const r of [...rows, v2a]) console.log(JSON.stringify(r));
 console.log(`wrote ${file}`);
-if (rows.some((r) => r.ours !== true || r.sdk !== true)) process.exit(1);
+if (!passed) process.exit(1);

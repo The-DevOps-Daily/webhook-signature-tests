@@ -1,6 +1,7 @@
 {
-  "stamp": "402196e5251f5c40",
+  "stamp": "bb513727d49e098f",
   "node": "v24.24.0",
+  "passed": true,
   "rows": [
     {
       "mistake": "skip-timestamp",
@@ -349,29 +350,13 @@
     {
       "mistake": "parsed-body",
       "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
-      "scheme": "zoom",
-      "predicted": [
-        "reformatted",
-        "trailing-newline"
-      ],
-      "flipped": [
-        "reformatted",
-        "trailing-newline"
-      ],
-      "match": true
-    },
-    {
-      "mistake": "parsed-body",
-      "label": "HMAC computed over JSON.stringify(parsed body) instead of the raw bytes",
       "scheme": "linear",
       "predicted": [
         "clock-skew-30s",
-        "id-changed",
         "valid"
       ],
       "flipped": [
         "clock-skew-30s",
-        "id-changed",
         "valid"
       ],
       "match": true

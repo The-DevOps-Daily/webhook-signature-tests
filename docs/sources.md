@@ -20,7 +20,7 @@ Every scheme detail in `lib/schemes.mjs` comes from the provider's public docs, 
 - https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries: `X-Hub-Signature-256: sha256=<hex HMAC-SHA256 of the body>`; test values used in `scripts/01-vectors.mjs`; "Never use a plain == operator".
 - https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks: "you can use the X-GitHub-Delivery header to ensure that each delivery is unique per event"; a redelivery keeps the same `X-GitHub-Delivery`.
 - https://docs.github.com/en/webhooks/webhook-events-and-payloads: `X-GitHub-Delivery` is "A globally unique identifier (GUID) to identify the event"; the signature is over the body.
-- Library: `@octokit/webhooks-methods` 6.0.0, `verify` (uses `crypto.timingSafeEqual`).
+- Library: `@octokit/webhooks-methods` 6.0.0, `verify` (uses `crypto.timingSafeEqual`). It also exports `verifyWithFallback(secret, payload, signature, additionalSecrets)`, which tries further secrets: a receiver-side way to rotate.
 
 ## Shopify
 
@@ -36,7 +36,8 @@ Every scheme detail in `lib/schemes.mjs` comes from the provider's public docs, 
 ## Twilio
 
 - https://www.twilio.com/docs/usage/webhooks/webhooks-security: `X-Twilio-Signature`; by default HMAC-SHA1 with the account Auth Token over the URL plus the alphabetically sorted POST parameters; JSON bodies use a `bodySHA256` query parameter; shared keys with HMAC-SHA256 are also offered (not tested here). The page does not mention timestamps or replay.
-- https://www.twilio.com/docs/usage/webhooks/webhooks-connection-overrides: "To distinguish retry attempts, use the HTTP header `I-Twilio-Idempotency-Token`."
+- https://www.twilio.com/docs/usage/webhooks/webhooks-connection-overrides: "To distinguish retry attempts, use the HTTP header `I-Twilio-Idempotency-Token`." That header is not covered by the signature.
+- https://www.twilio.com/docs/messaging/guides/webhook-request: requests are `application/x-www-form-urlencoded`; `MessageSid` is "A 34-character unique identifier for the message". It is a signed parameter, so the simulated receiver dedupes on it for this incoming-message fixture.
 - Library: `twilio` 6.4.1, `validateRequest` (uses `crypto.timingSafeEqual`).
 
 ## Square
@@ -47,16 +48,16 @@ Every scheme detail in `lib/schemes.mjs` comes from the provider's public docs, 
 
 ## Paddle
 
-- https://developer.paddle.com/webhooks/signature-verification: `Paddle-Signature: ts=...;h1=...`; signed payload `ts:body`; HMAC-SHA256 with the notification destination's secret key; "The default tolerance between the timestamp and the current time is five seconds"; "During secret rotation, more than one h1 is returned".
+- https://developer.paddle.com/webhooks/signature-verification: `Paddle-Signature: ts=...;h1=...`; signed payload `ts:body`; HMAC-SHA256 with the notification destination's secret key; "The default tolerance between the timestamp and the current time is five seconds". On rotation: "Signatures contain at least one h1. We may add support for secret rotation in the future. During secret rotation, more than one h1 is returned while secrets are rotated out." The same page says the key "does not expire or rotate automatically". Our two-signature Paddle cases therefore test a described future format, not current behavior.
 - https://developer.paddle.com/webhooks/respond-to-webhooks: "Use event_id to skip events you've already processed."
 - Library: `@paddle/paddle-node-sdk` 3.13.0, `webhooks.isSignatureValid`; `dist/cjs/notifications/helpers/webhooks-validator.js` keeps only the last `h1` it parses, and compares with an XOR loop.
 
 ## Zoom
 
 - https://developers.zoom.us/docs/api/webhooks/: message `v0:{x-zm-request-timestamp}:{body}`, HMAC-SHA256 hex with the secret token, prefixed `v0=` in `x-zm-signature`. The page gives no timestamp window. Its Node.js example builds the message from `JSON.stringify(request.body)` and compares with `===`.
-- Library: `@zoom/rivet` 0.4.0, `CommonHttpRequest.isEventVerified` (reached through `AwsLambdaReceiver`) hashes `JSON.stringify(payload)` of the parsed body, compares with `===`, and does not check the timestamp.
+- Library: `@zoom/rivet` 0.4.0, `CommonHttpRequest.isEventVerified` (reached through `AwsLambdaReceiver`) hashes `JSON.stringify(payload)` of the parsed body, compares with `===`, and does not check the timestamp. Our Zoom verifier follows the docs and also hashes the re-serialized body.
 
 ## Linear
 
 - https://linear.app/developers/webhooks: `Linear-Signature` is a hex HMAC-SHA256 of the raw body; the body's `webhookTimestamp` (milliseconds) should be "within a minute" of receipt "to guard against replay attacks"; `Linear-Delivery` is "A UUID (v4) that uniquely identifies this payload"; `Linear-Timestamp` is also sent as a header.
-- Library: `@linear/sdk` 104.3.0, `LinearWebhookClient.verify` (uses `crypto.timingSafeEqual`, then checks `webhookTimestamp` from the body within 60 s and ignores the header).
+- Library: `@linear/sdk` 104.3.0, `LinearWebhookClient.verify` (uses `crypto.timingSafeEqual`, then checks `webhookTimestamp` from the body within 60 s and ignores the header). Its `createHandler` comment says: "The handler accepts a resent copy of a request for up to 1 minute after Linear sent it. If an event must not be processed twice, skip requests with a `linear-signature` you already saw." The simulated receiver dedupes on the signature for that reason.

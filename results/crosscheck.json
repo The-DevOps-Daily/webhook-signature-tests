@@ -1,6 +1,7 @@
 {
-  "stamp": "402196e5251f5c40",
+  "stamp": "bb513727d49e098f",
   "node": "v24.24.0",
+  "passed": true,
   "seed": 20270111,
   "rows": [
     {
@@ -39,8 +40,8 @@
       "sdkAccepted": 200,
       "tamperRejectedOurs": 200,
       "tamperRejectedSdk": 200,
-      "librarySigner": false,
-      "signaturesIdentical": null,
+      "librarySigner": true,
+      "signaturesIdentical": 200,
       "failures": []
     },
     {

@@ -5,7 +5,6 @@ import { schemes, byId } from '../lib/schemes.mjs';
 import { CASES, build, secretsFor, signed } from '../lib/cases.mjs';
 import { T0, writeResult } from '../lib/core.mjs';
 
-const prettyBody = (s) => s.id !== 'zoom' && !s.form;
 
 const MISTAKES = [
   {
@@ -27,11 +26,12 @@ const MISTAKES = [
   {
     id: 'parsed-body',
     label: 'HMAC computed over JSON.stringify(parsed body) instead of the raw bytes',
-    schemes: schemes.filter((s) => !s.form).map((s) => s.id),
+    // Not Zoom: Zoom's docs and library verify the parsed body on purpose.
+    schemes: schemes.filter((s) => !s.form && s.id !== 'zoom').map((s) => s.id),
     opts: { parsedBody: true },
     // Pretty-printed bodies: everything the correct verifier accepted now fails, including the
-    // replays that schemes without a timestamp accept. Compact Zoom bodies: reformatted copies pass.
-    predict: (s, applicable, accepted) => (prettyBody(s) ? [...accepted] : ['reformatted', 'trailing-newline']),
+    // replays that schemes without a timestamp accept.
+    predict: (s, applicable, accepted) => [...accepted],
   },
   {
     id: 'first-signature-only',
@@ -97,7 +97,7 @@ for (const m of MISTAKES) {
   }
 }
 
-const file = writeResult('mistakes.json', { rows, mismatches });
+const file = writeResult('mistakes.json', { passed: mismatches === 0, rows, mismatches });
 for (const r of rows) console.log(`${r.match ? 'ok  ' : 'FAIL'} ${r.mistake.padEnd(26)} ${r.scheme.padEnd(7)} flipped: ${r.flipped.join(', ') || '(none)'}`);
 console.log(`${rows.length} mistake/scheme pairs, ${mismatches} where the prediction was wrong`);
 console.log(`wrote ${file}`);

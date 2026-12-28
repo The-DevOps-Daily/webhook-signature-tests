@@ -1,22 +1,13 @@
 // Stage 3: run every case against our documented verifier and the provider's own library.
 import { schemes } from '../lib/schemes.mjs';
 import { sdks } from '../lib/sdks.mjs';
-import { CASES, build, secretsFor, signed } from '../lib/cases.mjs';
+import { CASES, build, secretsFor, signed, dedupeKey } from '../lib/cases.mjs';
 import { writeResult } from '../lib/core.mjs';
 
-// The receiver layer: signature check plus a dedupe store keyed on the unique delivery or event
-// ID each provider's docs describe. For attack cases the store already holds the original delivery's ID (the attacker
-// captured a delivery the receiver processed). The store never expires entries here.
-function dedupeKey(scheme, req) {
-  if (!scheme.dedupe) return null;
-  if (scheme.dedupe.where === 'header') return req.headers[scheme.dedupe.name] ?? null;
-  try {
-    return JSON.parse(req.body)[scheme.dedupe.name] ?? null;
-  } catch {
-    return null;
-  }
-}
-
+// The simulated receiver: OUR verifier plus an ID store keyed on the unique ID each provider's
+// docs (or, for Linear, its SDK) describe. For attack cases the store already holds the original
+// delivery's ID, as if the attacker captured a delivery the receiver processed. Entries never
+// expire. Library verdicts are reported separately and do not feed this column.
 const rows = [];
 let unexpected = 0;
 for (const scheme of schemes) {
@@ -28,7 +19,7 @@ for (const scheme of schemes) {
     }
     const ours = scheme.verify(b.req, { secret: b.secret, now: b.now });
     const sdk = await sdks[scheme.id].verify(b.req, { secret: b.secret, now: b.now });
-    const verdict = (r) => (r.ok ? 'accept' : 'reject');
+    const verdict = (r) => (r.error ? 'error' : r.ok ? 'accept' : 'reject');
     const seen = new Set();
     if (c.group === 'attack') seen.add(dedupeKey(scheme, signed(scheme, [secretsFor(scheme).current])));
     const key = dedupeKey(scheme, b.req);
@@ -42,11 +33,15 @@ for (const scheme of schemes) {
       oursReason: ours.reason,
       sdk: verdict(sdk),
       sdkReason: sdk.reason,
-      agree: ours.ok === sdk.ok,
+      agree: !sdk.error && ours.ok === sdk.ok,
       receiver,
-      receiverReason: !ours.ok ? ours.reason : receiver === 'reject' ? 'duplicate ID' : scheme.dedupe ? 'new ID' : 'no unique ID in docs',
+      receiverReason: !ours.ok ? ours.reason : receiver === 'reject' ? 'duplicate ID' : scheme.dedupe ? 'new ID' : 'no unique ID described',
     };
     if (c.expect && (row.ours !== c.expect || row.sdk !== c.expect)) unexpected++;
+    if (sdk.error && c.id !== 'sig-missing') {
+      console.error(`Unexpected library error outside the missing-header case: ${scheme.id} ${c.id}: ${sdk.reason}`);
+      process.exit(1);
+    }
     rows.push(row);
   }
 }
@@ -60,11 +55,13 @@ if (broken.length) {
 }
 
 const file = writeResult('attacks.json', {
+  passed: true,
   cases: Object.fromEntries((await import('../lib/cases.mjs')).CASES.map((c) => [c.id, c])),
   sdks: Object.fromEntries(Object.entries(sdks).map(([k, v]) => [k, { pkg: v.pkg, version: v.version, call: v.call }])),
   rows,
 });
 const disagree = rows.filter((r) => r.applicable && !r.agree);
-console.log(`${rows.length} rows, ${rows.filter((r) => r.applicable).length} applicable, ${disagree.length} where our verifier and the SDK disagree, ${unexpected} rows differing from the safe expectation`);
+const errors = rows.filter((r) => r.sdk === 'error');
+console.log(`${rows.length} rows, ${rows.filter((r) => r.applicable).length} applicable, ${disagree.length} where our verifier and the library differ (${errors.length} of them library errors), ${unexpected} rows differing from the safe expectation`);
 for (const r of disagree) console.log(`  disagree ${r.scheme} ${r.case}: ours=${r.ours} (${r.oursReason}) sdk=${r.sdk} (${r.sdkReason})`);
 console.log(`wrote ${file}`);

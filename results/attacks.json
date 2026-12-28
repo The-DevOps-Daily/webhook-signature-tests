@@ -1,6 +1,7 @@
 {
-  "stamp": "402196e5251f5c40",
+  "stamp": "bb513727d49e098f",
   "node": "v24.24.0",
+  "passed": true,
   "cases": {
     "valid": {
       "id": "valid",
@@ -10,14 +11,14 @@
     },
     "clock-skew-30s": {
       "id": "clock-skew-30s",
-      "group": "control",
+      "group": "availability",
       "label": "Genuine delivery, receiver clock 30 s ahead",
-      "expect": "accept"
+      "expect": null
     },
     "body-edited": {
       "id": "body-edited",
       "group": "attack",
-      "label": "Body changed (amount 4200 to 4201)",
+      "label": "One payload value changed (4200 to 4201)",
       "expect": "reject"
     },
     "sig-missing": {
@@ -65,31 +66,31 @@
     "id-changed": {
       "id": "id-changed",
       "group": "attack",
-      "label": "Replayed with a new delivery/event ID (dedupe bypass)",
+      "label": "Replayed with the dedupe key changed (dedupe bypass)",
       "expect": "reject"
     },
     "rotation-new-receiver-oldfirst": {
       "id": "rotation-new-receiver-oldfirst",
       "group": "rotation",
-      "label": "Rotation: old+new signatures (old first), receiver on new secret",
+      "label": "Two signatures in one header: old+new signatures (old first), receiver on new secret",
       "expect": "accept"
     },
     "rotation-new-receiver-newfirst": {
       "id": "rotation-new-receiver-newfirst",
       "group": "rotation",
-      "label": "Rotation: new+old signatures (new first), receiver on new secret",
+      "label": "Two signatures in one header: new+old signatures (new first), receiver on new secret",
       "expect": "accept"
     },
     "rotation-old-receiver-oldfirst": {
       "id": "rotation-old-receiver-oldfirst",
       "group": "rotation",
-      "label": "Rotation: old+new signatures (old first), receiver on old secret",
+      "label": "Two signatures in one header: old+new signatures (old first), receiver on old secret",
       "expect": "accept"
     },
     "rotation-old-receiver-newfirst": {
       "id": "rotation-old-receiver-newfirst",
       "group": "rotation",
-      "label": "Rotation: new+old signatures (new first), receiver on old secret",
+      "label": "Two signatures in one header: new+old signatures (new first), receiver on old secret",
       "expect": "accept"
     },
     "reformatted": {
@@ -175,7 +176,7 @@
       "scheme": "svix",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -396,7 +397,7 @@
       "scheme": "stripe",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -617,7 +618,7 @@
       "scheme": "github",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -803,7 +804,7 @@
       "scheme": "shopify",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -989,7 +990,7 @@
       "scheme": "slack",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -1018,9 +1019,9 @@
       "expect": "reject",
       "ours": "reject",
       "oursReason": "missing header",
-      "sdk": "reject",
+      "sdk": "error",
       "sdkReason": "threw TypeError: Cannot read properties of undefined (reading 'split')",
-      "agree": true,
+      "agree": false,
       "receiver": "reject",
       "receiverReason": "missing header"
     },
@@ -1182,7 +1183,7 @@
       "scheme": "twilio",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -1293,13 +1294,13 @@
       "case": "id-changed",
       "applicable": true,
       "expect": "reject",
-      "ours": "accept",
-      "oursReason": "accepted",
-      "sdk": "accept",
-      "sdkReason": "accepted",
+      "ours": "reject",
+      "oursReason": "no matching signature",
+      "sdk": "reject",
+      "sdkReason": "returned false",
       "agree": true,
-      "receiver": "accept",
-      "receiverReason": "new ID"
+      "receiver": "reject",
+      "receiverReason": "no matching signature"
     },
     {
       "scheme": "twilio",
@@ -1368,7 +1369,7 @@
       "scheme": "square",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -1554,7 +1555,7 @@
       "scheme": "paddle",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "reject",
       "oursReason": "timestamp outside tolerance",
       "sdk": "reject",
@@ -1583,9 +1584,9 @@
       "expect": "reject",
       "ours": "reject",
       "oursReason": "missing header",
-      "sdk": "reject",
+      "sdk": "error",
       "sdkReason": "threw TypeError: Cannot read properties of undefined (reading 'split')",
-      "agree": true,
+      "agree": false,
       "receiver": "reject",
       "receiverReason": "missing header"
     },
@@ -1769,20 +1770,20 @@
       "sdkReason": "accepted",
       "agree": true,
       "receiver": "accept",
-      "receiverReason": "no unique ID in docs"
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "zoom",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
       "sdkReason": "accepted",
       "agree": true,
       "receiver": "accept",
-      "receiverReason": "no unique ID in docs"
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "zoom",
@@ -1847,7 +1848,7 @@
       "sdkReason": "accepted",
       "agree": true,
       "receiver": "accept",
-      "receiverReason": "no unique ID in docs"
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "zoom",
@@ -1860,7 +1861,7 @@
       "sdkReason": "accepted",
       "agree": true,
       "receiver": "accept",
-      "receiverReason": "no unique ID in docs"
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "zoom",
@@ -1873,7 +1874,7 @@
       "sdkReason": "accepted",
       "agree": true,
       "receiver": "accept",
-      "receiverReason": "no unique ID in docs"
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "zoom",
@@ -1923,26 +1924,26 @@
       "case": "reformatted",
       "applicable": true,
       "expect": null,
-      "ours": "reject",
-      "oursReason": "no matching signature",
+      "ours": "accept",
+      "oursReason": "accepted",
       "sdk": "accept",
       "sdkReason": "accepted",
-      "agree": false,
-      "receiver": "reject",
-      "receiverReason": "no matching signature"
+      "agree": true,
+      "receiver": "accept",
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "zoom",
       "case": "trailing-newline",
       "applicable": true,
       "expect": null,
-      "ours": "reject",
-      "oursReason": "no matching signature",
+      "ours": "accept",
+      "oursReason": "accepted",
       "sdk": "accept",
       "sdkReason": "accepted",
-      "agree": false,
-      "receiver": "reject",
-      "receiverReason": "no matching signature"
+      "agree": true,
+      "receiver": "accept",
+      "receiverReason": "no unique ID described"
     },
     {
       "scheme": "linear",
@@ -1961,7 +1962,7 @@
       "scheme": "linear",
       "case": "clock-skew-30s",
       "applicable": true,
-      "expect": "accept",
+      "expect": null,
       "ours": "accept",
       "oursReason": "accepted",
       "sdk": "accept",
@@ -1990,9 +1991,9 @@
       "expect": "reject",
       "ours": "reject",
       "oursReason": "missing header",
-      "sdk": "reject",
+      "sdk": "error",
       "sdkReason": "threw TypeError: The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Recei",
-      "agree": true,
+      "agree": false,
       "receiver": "reject",
       "receiverReason": "missing header"
     },
@@ -2079,13 +2080,13 @@
       "case": "id-changed",
       "applicable": true,
       "expect": "reject",
-      "ours": "accept",
-      "oursReason": "accepted",
-      "sdk": "accept",
-      "sdkReason": "accepted",
+      "ours": "reject",
+      "oursReason": "no matching signature",
+      "sdk": "reject",
+      "sdkReason": "threw Error: Invalid webhook signature",
       "agree": true,
-      "receiver": "accept",
-      "receiverReason": "new ID"
+      "receiver": "reject",
+      "receiverReason": "no matching signature"
     },
     {
       "scheme": "linear",

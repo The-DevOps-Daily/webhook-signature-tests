@@ -1,6 +1,7 @@
 {
-  "stamp": "402196e5251f5c40",
+  "stamp": "bb513727d49e098f",
   "node": "v24.24.0",
+  "passed": true,
   "rows": [
     {
       "scheme": "github",
@@ -38,14 +39,14 @@
       "sdkReason": "accepted",
       "tamperedRejectedByOurs": true,
       "tamperedRejectedBySdk": true
-    },
-    {
-      "scheme": "standard-webhooks-v2a",
-      "source": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
-      "sha256Matches": true,
-      "ours": true,
-      "sdk": true,
-      "wrongEndpointRejected": true
     }
-  ]
+  ],
+  "v2a": {
+    "scheme": "standard-webhooks-v2a",
+    "source": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md",
+    "sha256Matches": true,
+    "ours": true,
+    "sdk": true,
+    "otherEndpointRejectedByNodeCrypto": true
+  }
 }

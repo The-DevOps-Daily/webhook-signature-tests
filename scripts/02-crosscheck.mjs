@@ -14,6 +14,7 @@ const { Webhook: SvixWebhook } = await import('svix');
 const Stripe = require('stripe');
 const { sign: octokitSign } = await import('@octokit/webhooks-methods');
 const twilio = require('twilio');
+const { getHmac: shopifyGetHmac } = await import('@shopify/shopify-api/test-helpers');
 const stripe = new Stripe('sk_test_not_a_real_key');
 
 const N = 200;
@@ -59,6 +60,7 @@ const libSign = {
   stripe: (d, secret) => stripe.webhooks.generateTestHeaderString({ payload: d.req.body, secret, timestamp: d.ts }) === d.req.headers['stripe-signature'],
   github: async (d, secret) => `sha256=${await octokitSign(secret, d.req.body).then((s) => s.replace(/^sha256=/, ''))}` === d.req.headers['x-hub-signature-256'],
   twilio: (d, secret) => twilio.getExpectedTwilioSignature(secret, d.req.url, formParams(d.req.body)) === d.req.headers['x-twilio-signature'],
+  shopify: (d, secret) => shopifyGetHmac(d.req.body, secret) === d.req.headers['x-shopify-hmac-sha256'],
 };
 
 const rows = [];
@@ -99,6 +101,10 @@ for (const scheme of schemes) {
   });
 }
 
-const file = writeResult('crosscheck.json', { seed: SEED, rows });
+// Zoom bodies are compact JSON only (indent 0), because Zoom's docs and library verify
+// JSON.stringify(parsed body). Every other JSON provider gets indent 0, 2, 4 or a tab.
+const passed = rows.every((r) => r.sdkAccepted === r.n && r.tamperRejectedOurs === r.n && r.tamperRejectedSdk === r.n && (r.signaturesIdentical === null || r.signaturesIdentical === r.n));
+const file = writeResult('crosscheck.json', { passed, seed: SEED, rows });
 for (const r of rows) console.log(`${r.scheme.padEnd(8)} sdk accepted ${r.sdkAccepted}/${r.n}, tampered rejected ours ${r.tamperRejectedOurs}/${r.n} sdk ${r.tamperRejectedSdk}/${r.n}, identical signatures ${r.signaturesIdentical ?? '-'}`);
 console.log(`wrote ${file}`);
+if (!passed) process.exit(1);
